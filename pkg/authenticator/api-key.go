@@ -25,11 +25,12 @@ import (
 
 // APIKeyAuthenticator ...
 type APIKeyAuthenticator struct {
-	authenticator     *core.IamAuthenticator
-	logger            *zap.Logger
-	isSecretEncrypted bool
-	token             string
-	userProvidedURL   bool
+	authenticator       *core.IamAuthenticator
+	logger              *zap.Logger
+	isSecretEncrypted   bool
+	isSecretEncryptedV2 bool
+	token               string
+	userProvidedURL     bool
 }
 
 // NewIamAuthenticator ...
@@ -124,6 +125,16 @@ func (aa *APIKeyAuthenticator) IsSecretEncrypted() bool {
 // SetEncryption ...
 func (aa *APIKeyAuthenticator) SetEncryption(encrypted bool) {
 	aa.isSecretEncrypted = encrypted
+}
+
+// IsSecretEncryptedV2 ...
+func (aa *APIKeyAuthenticator) IsSecretEncryptedV2() bool {
+	return aa.isSecretEncryptedV2
+}
+
+// SetEncryptionV2 ...
+func (aa *APIKeyAuthenticator) SetEncryptionV2(encrypted bool) {
+	aa.isSecretEncryptedV2 = encrypted
 }
 
 // getURL ...
