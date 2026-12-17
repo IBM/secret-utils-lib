@@ -50,6 +50,7 @@ type BluemixConfig struct {
 	APIEndpointURL  string `toml:"containers_api_route"`
 	PrivateAPIRoute string `toml:"containers_api_route_private"`
 	Encryption      bool   `toml:"encryption"`
+	EncryptionV2    bool   `toml:"encryption_v2"`
 	CSRFToken       string `toml:"containers_api_csrf_token" json:"-"`
 }
 
@@ -67,6 +68,8 @@ type SoftlayerConfig struct {
 	SoftlayerVolProvisionTimeout string `toml:"softlayer_vol_provision_timeout" envconfig:"SOFTLAYER_VOL_PROVISION_TIMEOUT"`
 	SoftlayerRetryInterval       string `toml:"softlayer_api_retry_interval" envconfig:"SOFTLAYER_API_RETRY_INTERVAL"`
 	SoftlayerTokenExchangeURL    string `toml:"softlayer_token_exchange_endpoint_url"`
+	Encryption                   bool   `toml:"encryption"`
+	EncryptionV2                 bool   `toml:"encryption_v2"`
 	//Configuration values for JWT tokens
 	SoftlayerJWTKID       string `toml:"softlayer_jwt_kid"`
 	SoftlayerJWTTTL       int    `toml:"softlayer_jwt_ttl"`
@@ -108,6 +111,7 @@ type VPCProviderConfig struct {
 	G2APIVersion         string `toml:"g2_api_version,omitempty" envconfig:"G2_VPC_API_VERSION"`
 
 	Encryption      bool   `toml:"encryption"`
+	EncryptionV2    bool   `toml:"encryption_v2"`
 	VPCTimeout      string `toml:"vpc_api_timeout,omitempty" envconfig:"VPC_API_TIMEOUT"`
 	MaxRetryAttempt int    `toml:"max_retry_attempt,omitempty" envconfig:"VPC_RETRY_ATTEMPT"`
 	MaxRetryGap     int    `toml:"max_retry_gap,omitempty" envconfig:"VPC_RETRY_INTERVAL"`
