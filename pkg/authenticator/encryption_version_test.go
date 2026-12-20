@@ -27,21 +27,22 @@ import (
 func TestInitAuthenticatorForStorageSecretStoreEncryptionFlags(t *testing.T) {
 	logger := zap.NewNop()
 	testcases := []struct {
-		name        string
-		provider    string
-		data        string
-		encrypted   bool
-		encryptedV2 bool
+		name              string
+		provider          string
+		data              string
+		encrypted         bool
+		encryptionVersion string
 	}{
-		{"vpc v1", utils.VPC, "[vpc]\nencryption = true\ng2_api_key = \"k\"\n", true, false},
-		{"vpc v2", utils.VPC, "[vpc]\nencryption_v2 = true\ng2_api_key = \"k\"\n", false, true},
-		{"vpc plain", utils.VPC, "[vpc]\ng2_api_key = \"k\"\n", false, false},
-		{"bluemix v1", utils.Bluemix, "[bluemix]\nencryption = true\niam_api_key = \"k\"\n", true, false},
-		{"bluemix v2", utils.Bluemix, "[bluemix]\nencryption_v2 = true\niam_api_key = \"k\"\n", false, true},
-		{"bluemix plain", utils.Bluemix, "[bluemix]\niam_api_key = \"k\"\n", false, false},
-		{"softlayer v1", utils.Softlayer, "[softlayer]\nencryption = true\nsoftlayer_api_key = \"k\"\n", true, false},
-		{"softlayer v2", utils.Softlayer, "[softlayer]\nencryption_v2 = true\nsoftlayer_api_key = \"k\"\n", false, true},
-		{"softlayer plain", utils.Softlayer, "[softlayer]\nsoftlayer_api_key = \"k\"\n", false, false},
+		{"vpc v1 legacy", utils.VPC, "[vpc]\nencryption = true\ng2_api_key = \"k\"\n", true, ""},
+		{"vpc v2", utils.VPC, "[vpc]\nencryption_version = \"v2\"\ng2_api_key = \"k\"\n", false, "v2"},
+		{"vpc v1 versioned", utils.VPC, "[vpc]\nencryption_version = \"v1\"\ng2_api_key = \"k\"\n", false, "v1"},
+		{"vpc plain", utils.VPC, "[vpc]\ng2_api_key = \"k\"\n", false, ""},
+		{"bluemix v1 legacy", utils.Bluemix, "[bluemix]\nencryption = true\niam_api_key = \"k\"\n", true, ""},
+		{"bluemix v2", utils.Bluemix, "[bluemix]\nencryption_version = \"v2\"\niam_api_key = \"k\"\n", false, "v2"},
+		{"bluemix plain", utils.Bluemix, "[bluemix]\niam_api_key = \"k\"\n", false, ""},
+		{"softlayer v1 legacy", utils.Softlayer, "[softlayer]\nencryption = true\nsoftlayer_api_key = \"k\"\n", true, ""},
+		{"softlayer v2", utils.Softlayer, "[softlayer]\nencryption_version = \"v2\"\nsoftlayer_api_key = \"k\"\n", false, "v2"},
+		{"softlayer plain", utils.Softlayer, "[softlayer]\nsoftlayer_api_key = \"k\"\n", false, ""},
 	}
 	for _, tc := range testcases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -49,7 +50,7 @@ func TestInitAuthenticatorForStorageSecretStoreEncryptionFlags(t *testing.T) {
 			assert.NoError(t, err)
 			assert.Equal(t, utils.DEFAULT, authType)
 			assert.Equal(t, tc.encrypted, a.IsSecretEncrypted())
-			assert.Equal(t, tc.encryptedV2, a.IsSecretEncryptedV2())
+			assert.Equal(t, tc.encryptionVersion, a.GetEncryptionVersion())
 		})
 	}
 }

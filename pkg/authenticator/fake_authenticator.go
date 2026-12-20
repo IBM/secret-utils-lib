@@ -28,7 +28,7 @@ type FakeAuthenticator struct {
 	url             string
 	userProvidedURL bool
 	IsEncrypted     bool
-	IsEncryptedV2   bool
+	EncryptionVersion string
 }
 
 func NewFakeAuthenticator(logger *zap.Logger) *FakeAuthenticator {
@@ -69,14 +69,14 @@ func (fa *FakeAuthenticator) SetEncryption(encrypted bool) {
 	fa.IsEncrypted = encrypted
 }
 
-// IsSecretEncryptedV2 ...
-func (fa *FakeAuthenticator) IsSecretEncryptedV2() bool {
-	return fa.IsEncryptedV2
+// GetEncryptionVersion ...
+func (fa *FakeAuthenticator) GetEncryptionVersion() string {
+	return fa.EncryptionVersion
 }
 
-// SetEncryptionV2 ...
-func (fa *FakeAuthenticator) SetEncryptionV2(encrypted bool) {
-	fa.IsEncryptedV2 = encrypted
+// SetEncryptionVersion ...
+func (fa *FakeAuthenticator) SetEncryptionVersion(version string) {
+	fa.EncryptionVersion = version
 }
 
 func (fa *FakeAuthenticator) getURL() string {

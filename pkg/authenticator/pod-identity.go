@@ -130,13 +130,13 @@ func (ca *ComputeIdentityAuthenticator) SetEncryption(encrypted bool) {
 	ca.logger.Info("Unimplemented")
 }
 
-// IsSecretEncryptedV2 ...
-func (ca *ComputeIdentityAuthenticator) IsSecretEncryptedV2() bool {
-	return false
+// GetEncryptionVersion ...
+func (ca *ComputeIdentityAuthenticator) GetEncryptionVersion() string {
+	return ""
 }
 
-// SetEncryptionV2 ...
-func (ca *ComputeIdentityAuthenticator) SetEncryptionV2(encrypted bool) {
+// SetEncryptionVersion ...
+func (ca *ComputeIdentityAuthenticator) SetEncryptionVersion(version string) {
 	ca.logger.Info("Unimplemented")
 }
 

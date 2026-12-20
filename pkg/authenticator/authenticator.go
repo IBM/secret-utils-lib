@@ -50,8 +50,8 @@ type Authenticator interface {
 	SetURL(url string, userProvided bool)
 	SetEncryption(bool)
 	IsSecretEncrypted() bool
-	SetEncryptionV2(bool)
-	IsSecretEncryptedV2() bool
+	SetEncryptionVersion(string)
+	GetEncryptionVersion() string
 	getURL() string
 }
 
@@ -146,20 +146,21 @@ func initAuthenticatorForStorageSecretStore(logger *zap.Logger, providerName, da
 		return nil, "", err
 	}
 
-	var encryption, encryptionV2 bool
+	var encryption bool
+	var encryptionVersion string
 	var apiKey string
 	switch providerName {
 	case utils.VPC:
 		encryption = conf.VPC.Encryption
-		encryptionV2 = conf.VPC.EncryptionV2
+		encryptionVersion = conf.VPC.EncryptionVersion
 		apiKey = conf.VPC.G2APIKey
 	case utils.Bluemix:
 		encryption = conf.Bluemix.Encryption
-		encryptionV2 = conf.Bluemix.EncryptionV2
+		encryptionVersion = conf.Bluemix.EncryptionVersion
 		apiKey = conf.Bluemix.IamAPIKey
 	case utils.Softlayer:
 		encryption = conf.Softlayer.Encryption
-		encryptionV2 = conf.Softlayer.EncryptionV2
+		encryptionVersion = conf.Softlayer.EncryptionVersion
 		apiKey = conf.Softlayer.SoftlayerAPIKey
 	default:
 		return nil, "", utils.Error{Description: utils.ErrInvalidProviderType}
@@ -172,8 +173,8 @@ func initAuthenticatorForStorageSecretStore(logger *zap.Logger, providerName, da
 
 	authenticator := NewIamAuthenticator(apiKey, logger)
 	authenticator.SetEncryption(encryption)
-	authenticator.SetEncryptionV2(encryptionV2)
-	logger.Info("Successfully initialized authenticator", zap.String("secret-name", utils.STORAGE_SECRET_STORE_SECRET), zap.String("auth-type", utils.DEFAULT), zap.Bool("encryption", encryption), zap.Bool("encryption_v2", encryptionV2))
+	authenticator.SetEncryptionVersion(encryptionVersion)
+	logger.Info("Successfully initialized authenticator", zap.String("secret-name", utils.STORAGE_SECRET_STORE_SECRET), zap.String("auth-type", utils.DEFAULT), zap.Bool("encryption", encryption), zap.String("encryption_version", encryptionVersion))
 	return authenticator, utils.DEFAULT, nil
 }
 

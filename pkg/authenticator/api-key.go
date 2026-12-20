@@ -28,7 +28,7 @@ type APIKeyAuthenticator struct {
 	authenticator       *core.IamAuthenticator
 	logger              *zap.Logger
 	isSecretEncrypted   bool
-	isSecretEncryptedV2 bool
+	encryptionVersion   string
 	token               string
 	userProvidedURL     bool
 }
@@ -127,14 +127,14 @@ func (aa *APIKeyAuthenticator) SetEncryption(encrypted bool) {
 	aa.isSecretEncrypted = encrypted
 }
 
-// IsSecretEncryptedV2 ...
-func (aa *APIKeyAuthenticator) IsSecretEncryptedV2() bool {
-	return aa.isSecretEncryptedV2
+// GetEncryptionVersion ...
+func (aa *APIKeyAuthenticator) GetEncryptionVersion() string {
+	return aa.encryptionVersion
 }
 
-// SetEncryptionV2 ...
-func (aa *APIKeyAuthenticator) SetEncryptionV2(encrypted bool) {
-	aa.isSecretEncryptedV2 = encrypted
+// SetEncryptionVersion ...
+func (aa *APIKeyAuthenticator) SetEncryptionVersion(version string) {
+	aa.encryptionVersion = version
 }
 
 // getURL ...
