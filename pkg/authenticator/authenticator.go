@@ -174,7 +174,7 @@ func initAuthenticatorForStorageSecretStore(logger *zap.Logger, providerName, da
 	authenticator := NewIamAuthenticator(apiKey, logger)
 	authenticator.SetEncryption(encryption)
 	authenticator.SetEncryptionVersion(encryptionVersion)
-	logger.Info("Successfully initialized authenticator", zap.String("secret-name", utils.STORAGE_SECRET_STORE_SECRET), zap.String("auth-type", utils.DEFAULT), zap.Bool("encryption", encryption), zap.String("encryption_version", encryptionVersion))
+	logger.Info("Successfully initialized authenticator", zap.String("secret-name", utils.STORAGE_SECRET_STORE_SECRET), zap.String("auth-type", utils.DEFAULT))
 	return authenticator, utils.DEFAULT, nil
 }
 

@@ -42,13 +42,13 @@ type ServerConfig struct {
 
 // BluemixConfig ...
 type BluemixConfig struct {
-	IamURL          string `toml:"iam_url"`
-	IamClientID     string `toml:"iam_client_id"`
-	IamClientSecret string `toml:"iam_client_secret" json:"-"`
-	IamAPIKey       string `toml:"iam_api_key" json:"-"`
-	RefreshToken    string `toml:"refresh_token" json:"-"`
-	APIEndpointURL  string `toml:"containers_api_route"`
-	PrivateAPIRoute string `toml:"containers_api_route_private"`
+	IamURL            string `toml:"iam_url"`
+	IamClientID       string `toml:"iam_client_id"`
+	IamClientSecret   string `toml:"iam_client_secret" json:"-"`
+	IamAPIKey         string `toml:"iam_api_key" json:"-"`
+	RefreshToken      string `toml:"refresh_token" json:"-"`
+	APIEndpointURL    string `toml:"containers_api_route"`
+	PrivateAPIRoute   string `toml:"containers_api_route_private"`
 	Encryption        bool   `toml:"encryption"`
 	EncryptionVersion string `toml:"encryption_version"`
 	CSRFToken         string `toml:"containers_api_csrf_token" json:"-"`
@@ -113,8 +113,8 @@ type VPCProviderConfig struct {
 	Encryption        bool   `toml:"encryption"`
 	EncryptionVersion string `toml:"encryption_version"`
 	VPCTimeout        string `toml:"vpc_api_timeout,omitempty" envconfig:"VPC_API_TIMEOUT"`
-	MaxRetryAttempt int    `toml:"max_retry_attempt,omitempty" envconfig:"VPC_RETRY_ATTEMPT"`
-	MaxRetryGap     int    `toml:"max_retry_gap,omitempty" envconfig:"VPC_RETRY_INTERVAL"`
+	MaxRetryAttempt   int    `toml:"max_retry_attempt,omitempty" envconfig:"VPC_RETRY_ATTEMPT"`
+	MaxRetryGap       int    `toml:"max_retry_gap,omitempty" envconfig:"VPC_RETRY_INTERVAL"`
 	// IKSTokenExchangePrivateURL, for private cluster support hence using for all cluster types
 	IKSTokenExchangePrivateURL string `toml:"iks_token_exchange_endpoint_private_url"`
 
