@@ -42,15 +42,16 @@ type ServerConfig struct {
 
 // BluemixConfig ...
 type BluemixConfig struct {
-	IamURL          string `toml:"iam_url"`
-	IamClientID     string `toml:"iam_client_id"`
-	IamClientSecret string `toml:"iam_client_secret" json:"-"`
-	IamAPIKey       string `toml:"iam_api_key" json:"-"`
-	RefreshToken    string `toml:"refresh_token" json:"-"`
-	APIEndpointURL  string `toml:"containers_api_route"`
-	PrivateAPIRoute string `toml:"containers_api_route_private"`
-	Encryption      bool   `toml:"encryption"`
-	CSRFToken       string `toml:"containers_api_csrf_token" json:"-"`
+	IamURL            string `toml:"iam_url"`
+	IamClientID       string `toml:"iam_client_id"`
+	IamClientSecret   string `toml:"iam_client_secret" json:"-"`
+	IamAPIKey         string `toml:"iam_api_key" json:"-"`
+	RefreshToken      string `toml:"refresh_token" json:"-"`
+	APIEndpointURL    string `toml:"containers_api_route"`
+	PrivateAPIRoute   string `toml:"containers_api_route_private"`
+	Encryption        bool   `toml:"encryption"`
+	EncryptionVersion string `toml:"encryption_version"`
+	CSRFToken         string `toml:"containers_api_csrf_token" json:"-"`
 }
 
 // SoftlayerConfig ...
@@ -67,6 +68,8 @@ type SoftlayerConfig struct {
 	SoftlayerVolProvisionTimeout string `toml:"softlayer_vol_provision_timeout" envconfig:"SOFTLAYER_VOL_PROVISION_TIMEOUT"`
 	SoftlayerRetryInterval       string `toml:"softlayer_api_retry_interval" envconfig:"SOFTLAYER_API_RETRY_INTERVAL"`
 	SoftlayerTokenExchangeURL    string `toml:"softlayer_token_exchange_endpoint_url"`
+	Encryption                   bool   `toml:"encryption"`
+	EncryptionVersion            string `toml:"encryption_version"`
 	//Configuration values for JWT tokens
 	SoftlayerJWTKID       string `toml:"softlayer_jwt_kid"`
 	SoftlayerJWTTTL       int    `toml:"softlayer_jwt_ttl"`
@@ -107,10 +110,11 @@ type VPCProviderConfig struct {
 	G2VPCAPIGeneration   int    `toml:"g2_vpc_api_generation" envconfig:"G2_VPC_API_GENERATION"`
 	G2APIVersion         string `toml:"g2_api_version,omitempty" envconfig:"G2_VPC_API_VERSION"`
 
-	Encryption      bool   `toml:"encryption"`
-	VPCTimeout      string `toml:"vpc_api_timeout,omitempty" envconfig:"VPC_API_TIMEOUT"`
-	MaxRetryAttempt int    `toml:"max_retry_attempt,omitempty" envconfig:"VPC_RETRY_ATTEMPT"`
-	MaxRetryGap     int    `toml:"max_retry_gap,omitempty" envconfig:"VPC_RETRY_INTERVAL"`
+	Encryption        bool   `toml:"encryption"`
+	EncryptionVersion string `toml:"encryption_version"`
+	VPCTimeout        string `toml:"vpc_api_timeout,omitempty" envconfig:"VPC_API_TIMEOUT"`
+	MaxRetryAttempt   int    `toml:"max_retry_attempt,omitempty" envconfig:"VPC_RETRY_ATTEMPT"`
+	MaxRetryGap       int    `toml:"max_retry_gap,omitempty" envconfig:"VPC_RETRY_INTERVAL"`
 	// IKSTokenExchangePrivateURL, for private cluster support hence using for all cluster types
 	IKSTokenExchangePrivateURL string `toml:"iks_token_exchange_endpoint_private_url"`
 

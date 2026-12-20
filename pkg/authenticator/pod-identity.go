@@ -130,6 +130,16 @@ func (ca *ComputeIdentityAuthenticator) SetEncryption(encrypted bool) {
 	ca.logger.Info("Unimplemented")
 }
 
+// GetEncryptionVersion ...
+func (ca *ComputeIdentityAuthenticator) GetEncryptionVersion() string {
+	return ""
+}
+
+// SetEncryptionVersion ...
+func (ca *ComputeIdentityAuthenticator) SetEncryptionVersion(version string) {
+	ca.logger.Info("Unimplemented")
+}
+
 // getURL ...
 func (ca *ComputeIdentityAuthenticator) getURL() string {
 	return ca.authenticator.URL
